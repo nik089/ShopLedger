@@ -1,0 +1,6 @@
+# Keep old preview links working after moving the publish root to public/.
+/public/index.html  /  301
+/public/            /  301
+
+# ShopLedger uses hash tabs. Leave API and invoice paths to Express.
+/                   /index.html  200
