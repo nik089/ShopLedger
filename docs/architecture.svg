@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+<title id="title">ShopLedger architecture and checkout</title>
+<desc id="desc">The browser calls Express. Four routers use ten library modules. Follow the numbered order path down the left to the JSON file.</desc>
+<style>
+text{font:15px Arial,sans-serif;fill:#22394b}.h{font-size:30px;font-weight:bold}.s{font-size:13px;font-weight:bold;letter-spacing:1.5px}.b{font-size:17px;font-weight:bold}.white{fill:white}.box{fill:white;stroke:#cad8df}.a{fill:#ffedbb;stroke:#dca02e}.d{fill:#daedff;stroke:#589ad6}.i{fill:#ffe1e7;stroke:#d47790}.n{fill:white;text-anchor:middle;font-weight:bold}.rail{stroke:#087866;stroke-width:3;fill:none}
+</style>
+<rect width="1200" height="800" fill="#f3f7f8"/>
+<rect width="1200" height="88" fill="#102f3c"/>
+<text class="h white" x="34" y="54">ShopLedger</text>
+<text class="white" x="230" y="52">Architecture   /   Order placement</text>
+<g transform="translate(570 26)">
+<rect class="a" width="154" height="36" rx="8"/><text x="13" y="23">T1   Invoice &amp; GST</text>
+<rect class="d" x="166" width="206" height="36" rx="8"/><text x="180" y="23">T2   History &amp; Khata</text>
+<rect class="i" x="384" width="214" height="36" rx="8"/><text x="399" y="23">T3   Stock &amp; cancellation</text>
+</g>
+<text class="s" x="34" y="122">CHECKOUT   /   SUCCESS PATH</text>
+<text class="s" x="552" y="122">ROUTES   /   MOUNTED UNDER /api</text>
+<rect class="box" x="32" y="140" width="484" height="530" rx="16"/>
+<path class="rail" d="M66 175V692"/><path fill="#087866" d="M59 686h14l-7 11z"/>
+<g fill="#087866">
+<circle cx="66" cy="175" r="17"/><circle cx="66" cy="240" r="17"/><circle cx="66" cy="305" r="17"/><circle cx="66" cy="370" r="17"/>
+<circle cx="66" cy="435" r="17"/><circle cx="66" cy="500" r="17"/><circle cx="66" cy="565" r="17"/><circle cx="66" cy="630" r="17"/>
+</g>
+<g class="n">
+<text class="n" x="66" y="180">1</text><text class="n" x="66" y="245">2</text><text class="n" x="66" y="310">3</text><text class="n" x="66" y="375">4</text>
+<text class="n" x="66" y="440">5</text><text class="n" x="66" y="505">6</text><text class="n" x="66" y="570">7</text><text class="n" x="66" y="635">8</text>
+</g>
+<g transform="translate(100 0)">
+<text class="b" y="172">public/   ·   Browser POS</text><text y="194">js/app.js sends POST /api/orders</text>
+<text class="b" y="237">server.js   ·   Express</text><text y="259">Parse JSON and dispatch to routes/orders.js</text>
+<text class="b" y="302">store.read() → inventory.find() → check()</text><text y="324">Resolve prices and check sellable quantities</text>
+<text class="b" y="367">pricing.subtotal() → coupons.validate()</text><text y="389">Normalize and check the coupon if supplied</text>
+<text class="b" y="432">pricing.computeTotals()</text><text y="454">Allocate discount, apply GST and split tax</text>
+<text class="b" y="497">ledger.chargeOrderToKhata()</text><text y="519">Credit sales only · check limit and debit account</text>
+<text class="b" y="562">inventory.reserve() → orders.add()</text><text y="584">Deduct stock, assign ID and date, append order</text>
+<text class="b" y="627">store.appendAudit() → store.write()</text><text y="649">Save ORDER_CREATED and return HTTP 201</text>
+</g>
+<path class="rail" d="M516 240h17v-64h17"/><path fill="#087866" d="M543 170v12l9-6z"/>
+<g transform="translate(552 140)">
+<rect class="box" width="300" height="70" rx="10"/><text class="b" x="15" y="28">routes/orders.js</text><text x="15" y="51">Create, list, get and cancel</text>
+<rect class="box" x="314" width="302" height="70" rx="10"/><text class="b" x="329" y="28">routes/products.js</text><text x="329" y="51">Catalog, stock and coupons</text>
+<rect class="d" y="82" width="300" height="70" rx="10"/><text class="b" x="15" y="110">routes/customers.js</text><text x="15" y="133">Accounts and settlement requests</text>
+<rect class="box" x="314" y="82" width="302" height="70" rx="10"/><text class="b" x="329" y="110">routes/reports.js</text><text x="329" y="133">Dashboard, GST, preview and export</text>
+<text class="s" y="187">LIBRARIES   /   CALLED BY ROUTES AND SERVER</text>
+<rect class="box" y="202" width="616" height="62" rx="10"/>
+<text class="b" x="15" y="239">lib/orders.js</text><text x="151" y="239">add()  ·  get()</text>
+<rect class="d" x="315" y="214" width="133" height="38" rx="8"/><text x="351" y="239">list()</text>
+<rect class="i" x="462" y="214" width="139" height="38" rx="8"/><text x="500" y="239">cancel()</text>
+<rect class="d" y="276" width="300" height="58" rx="9"/><text class="b" x="15" y="299">lib/dates.js</text><text x="15" y="320">today() · normalizeDateKey()</text>
+<rect class="i" x="314" y="276" width="302" height="58" rx="9"/><text class="b" x="329" y="299">lib/inventory.js</text><text x="329" y="320">check() · reserve() · release()</text>
+<rect class="d" y="345" width="300" height="58" rx="9"/><text class="b" x="15" y="368">lib/ledger.js</text><text x="15" y="389">recordSettlement() · reverseOrderDebit()</text>
+<rect class="a" x="314" y="345" width="302" height="58" rx="9"/><text class="b" x="329" y="368">lib/invoice.js</text><text x="329" y="389">computeInvoiceFigures() · render()</text>
+<rect class="box" y="414" width="616" height="116" rx="10"/>
+<text class="b" x="15" y="441">lib/pricing.js</text><text x="15" y="462">computeTotals()</text>
+<text class="b" x="214" y="441">lib/coupons.js</text><text x="214" y="462">calculateDiscount()</text>
+<text class="b" x="420" y="441">lib/tax.js</text><text x="420" y="462">getRateForItem()</text>
+<path d="M15 475H601" stroke="#cad8df"/>
+<text class="b" x="15" y="508">lib/reports.js</text><text x="150" y="508">getGstReconciliation() → invoice.computeInvoiceFigures()</text>
+</g>
+<rect x="32" y="698" width="700" height="80" rx="12" fill="#075e56"/>
+<text class="b white" x="52" y="730">lib/store.js   ↔   data/db.json</text>
+<text class="white" x="52" y="756">Products, orders, customers, settlements, ID counters and audit log</text>
+<rect class="box" x="750" y="698" width="418" height="80" rx="12"/>
+<text class="b" x="770" y="730">config.js   ·   Shared settings</text>
+<text x="770" y="756">Port, shop, tax slabs, coupons and inventory</text>
+</svg>
